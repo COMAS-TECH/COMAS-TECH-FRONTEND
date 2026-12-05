@@ -3,24 +3,30 @@
    ============================================ */
 
 .curso-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   height: 100%;
   min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* ====== Marco de la foto ====== */
+.curso-card:hover {
+  border-color: var(--color-text-muted);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* ---------- Imagen ---------- */
 
 .curso-card__media {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0f172a;
+  background: var(--color-bg-alt);
 }
 
 .curso-card__img {
@@ -30,66 +36,66 @@
   display: block;
 }
 
-/* Placeholder cuando no hay imagen */
 .curso-card__placeholder {
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
-  display: grid;
-  place-items: center;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: #1e293b;
+  color: var(--color-text-muted);
+  background: var(--color-bg-alt);
 }
 
-.curso-card__media.is-empty::after {
-  content: 'Imagen no disponible';
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: #1e293b;
-}
-
-/* ====== Contenido debajo ====== */
+/* ---------- Cuerpo ---------- */
 
 .curso-card__body {
-  padding: 20px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   flex: 1;
+  padding: 20px 22px 22px;
   min-width: 0;
 }
 
-.curso-card__duration {
-  font-size: 0.75rem;
+.curso-card__meta {
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--color-primary);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--color-primary);
 }
 
 .curso-card__title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--color-text);
   line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0;
   word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .curso-card__desc {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  flex: 1;
+  font-size: 0.875rem;
   line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+  flex: 1;
   word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
+
+/* ---------- Footer: precio + CTA ---------- */
 
 .curso-card__footer {
   display: flex;
@@ -97,18 +103,45 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
   flex-wrap: wrap;
 }
 
 .curso-card__price {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--color-text);
   white-space: nowrap;
 }
 
-.curso-card__footer .btn {
-  flex-shrink: 0;
+.curso-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.curso-card__cta:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.curso-card__cta:active {
+  transform: translateY(1px);
 }
 
 /* ============================================
@@ -117,20 +150,31 @@
 
 @media (max-width: 640px) {
   .curso-card__body {
-    padding: 16px 18px 20px;
-    gap: 10px;
+    padding: 16px 18px 18px;
+    gap: 8px;
   }
 
   .curso-card__title {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .curso-card__desc {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
+    -webkit-line-clamp: 3;
   }
 
   .curso-card__footer {
+    padding-top: 12px;
     gap: 10px;
+  }
+
+  .curso-card__price {
+    font-size: 1.05rem;
+  }
+
+  .curso-card__cta {
+    padding: 9px 16px;
+    font-size: 0.78rem;
   }
 }
 
@@ -140,18 +184,20 @@
   }
 
   .curso-card__body {
-    padding: 14px 16px 18px;
+    padding: 14px 16px 16px;
   }
 
-  .curso-card__title {
-    font-size: 1rem;
+  .curso-card__footer {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .curso-card__price {
-    font-size: 1rem;
+    text-align: center;
   }
 
-  .curso-card__footer .btn {
+  .curso-card__cta {
     width: 100%;
+    padding: 11px 16px;
   }
 }

@@ -1,0 +1,270 @@
+/* ============================================
+   COURSE REVIEWS
+   ============================================ */
+
+.course-reviews {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.course-reviews__header {
+  margin-bottom: 28px;
+}
+
+.course-reviews__title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 6px;
+}
+
+.course-reviews__empty {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.course-reviews__loading,
+.course-reviews__error {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.course-reviews__error {
+  color: var(--color-error);
+}
+
+/* ---------- Resumen: promedio + distribución ---------- */
+
+.course-reviews__summary {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  padding: 24px;
+  margin-bottom: 32px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.course-reviews__average {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.course-reviews__average-value {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.course-reviews__average-total {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Estrellas ---------- */
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  line-height: 1;
+}
+
+.stars--sm .stars__item {
+  font-size: 0.85rem;
+}
+
+.stars--md .stars__item {
+  font-size: 1rem;
+}
+
+.stars--lg .stars__item {
+  font-size: 1.3rem;
+}
+
+.stars__item {
+  color: var(--color-border);
+}
+
+.stars__item.is-filled {
+  color: #f59e0b;
+}
+
+/* ---------- Barras de distribución ---------- */
+
+.course-reviews__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
+.course-reviews__bar-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 64px;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+
+.course-reviews__bar-label {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.course-reviews__bar-track {
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.course-reviews__bar-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 999px;
+}
+
+.course-reviews__bar-percent {
+  text-align: right;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Lista de reseñas ---------- */
+
+.course-reviews__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-reviews__item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.course-reviews__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.course-reviews__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.course-reviews__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.course-reviews__author {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.course-reviews__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.course-reviews__date {
+  color: var(--color-text-muted);
+}
+
+.course-reviews__comment {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 720px) {
+  .course-reviews__summary {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .course-reviews__average {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .course-reviews__average-value {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-reviews {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
+  .course-reviews__title {
+    font-size: 1.3rem;
+  }
+
+  .course-reviews__item {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .course-reviews__avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 0.78rem;
+  }
+
+  .course-reviews__comment {
+    font-size: 0.88rem;
+  }
+
+  .course-reviews__bar-row {
+    grid-template-columns: 36px 1fr 56px;
+    font-size: 0.78rem;
+  }
+}

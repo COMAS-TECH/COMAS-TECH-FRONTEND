@@ -23,6 +23,26 @@ const PAYMENT_INFO = {
 
 const WHATSAPP_NUMBER = '51987654321';
 
+const STEPS = [
+  { n: 1, label: 'Datos' },
+  { n: 2, label: 'Pago' },
+  { n: 3, label: 'Listo' },
+];
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+      <path
+        d="M5 13l4 4L19 7"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function CheckoutModal({ curso, onClose }) {
   const { user } = useAuth();
 
@@ -47,7 +67,7 @@ export default function CheckoutModal({ curso, onClose }) {
     setError(null);
 
     if (!form.validateAll()) {
-      setError('Revisa los campos marcados en rojo.');
+      setError('Revisa los campos marcados.');
       return;
     }
 
@@ -66,7 +86,7 @@ export default function CheckoutModal({ curso, onClose }) {
       setOrder(data);
     } catch (err) {
       setError(
-        err?.response?.data?.message || 'No se pudo registrar la inscripcion.'
+        err?.response?.data?.message || 'No se pudo registrar la inscripción.'
       );
     } finally {
       setLoading(false);
@@ -84,7 +104,7 @@ export default function CheckoutModal({ curso, onClose }) {
     }
     const okTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
     if (!okTypes.includes(receiptFile.type)) {
-      setError('Solo se permiten imagenes JPG/PNG/WEBP o PDF.');
+      setError('Solo se permiten imágenes JPG, PNG, WEBP o PDF.');
       return;
     }
 
@@ -126,27 +146,23 @@ export default function CheckoutModal({ curso, onClose }) {
         <button
           className="modal__close"
           onClick={onClose}
-          aria-label="Cerrar"
+          aria-label="Cerrar ventana"
           type="button"
         >
-          ×
+          <span aria-hidden="true">×</span>
         </button>
 
         {/* ============ PROGRESO ============ */}
-        <div className="checkout-steps">
-          {[
-            { n: 1, label: 'Datos' },
-            { n: 2, label: 'Pago' },
-            { n: 3, label: 'Listo' },
-          ].map((s) => (
+        <div className="checkout-steps" aria-hidden="true">
+          {STEPS.map((s) => (
             <div
               key={s.n}
-              className={`checkout-step ${
-                currentStep === s.n ? 'is-active' : ''
-              } ${currentStep > s.n ? 'is-done' : ''}`}
+              className={`checkout-step ${currentStep === s.n ? 'is-active' : ''} ${
+                currentStep > s.n ? 'is-done' : ''
+              }`}
             >
               <span className="checkout-step__num">
-                {currentStep > s.n ? 'OK' : s.n}
+                {currentStep > s.n ? <CheckIcon /> : s.n}
               </span>
               <span className="checkout-step__label">{s.label}</span>
             </div>
@@ -159,58 +175,62 @@ export default function CheckoutModal({ curso, onClose }) {
           </div>
         </div>
 
-        {/* ============ PASO 3: EXITO ============ */}
+        {/* ============ PASO 3: ÉXITO ============ */}
         {success && (
-          <div className="modal__success">
-            <div className="modal__success-icon">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
-                <path
-                  d="M5 13l4 4L19 7"
-                  stroke="#fff"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+          <div className="checkout-success">
+            <div className="checkout-success__icon">
+              <CheckIcon />
             </div>
-            <h3>Comprobante enviado</h3>
-            <p className="text-muted modal__note">
-              Un administrador revisara tu pago. Una vez confirmado, el curso
-              aparecera abierto en <strong>Mis cursos</strong>.
+            <h2 className="checkout-success__title" id="checkout-title">
+              Comprobante enviado
+            </h2>
+            <p className="checkout-success__text">
+              Un administrador revisará tu pago. Una vez confirmado, el curso
+              aparecerá disponible en <strong>Mis cursos</strong>.
             </p>
-            <button className="btn btn--block" onClick={onClose} type="button">
+            <button
+              className="btn btn--block"
+              onClick={onClose}
+              type="button"
+            >
               Entendido
             </button>
           </div>
         )}
 
-        {/* ============ PASO 2: PAGO + COMPROBANTE ============ */}
+        {/* ============ PASO 2: PAGO ============ */}
         {!success && order && (
           <div className="checkout-paso">
-            <header className="modal__header">
-              <h3 id="checkout-title">Realiza tu pago</h3>
-              <p className="text-muted">{curso.title}</p>
+            <header className="checkout-header">
+              <h2 className="checkout-header__title" id="checkout-title">
+                Realiza tu pago
+              </h2>
+              <p className="checkout-header__subtitle">{curso.title}</p>
             </header>
 
             <div className="checkout-summary">
               <div className="checkout-summary__row">
-                <span className="text-muted">Orden</span>
-                <strong>#{order.order_id}</strong>
+                <span className="checkout-summary__label">Orden</span>
+                <strong className="checkout-summary__value">
+                  #{order.order_id}
+                </strong>
               </div>
               <div className="checkout-summary__row">
-                <span className="text-muted">Total a pagar</span>
+                <span className="checkout-summary__label">Total a pagar</span>
                 <strong className="checkout-summary__amount">
                   S/ {Number(order.amount).toFixed(2)}
                 </strong>
               </div>
             </div>
 
-            <div className="pago-tabs">
-              {['yape', 'plin'].map((m) => (
+            <div className="checkout-tabs" role="tablist">
+              {Object.keys(PAYMENT_INFO).map((m) => (
                 <button
                   key={m}
                   type="button"
-                  className={`pago-tab ${
+                  role="tab"
+                  aria-selected={paymentMethod === m}
+                  className={`checkout-tab ${
                     paymentMethod === m ? 'is-active' : ''
                   }`}
                   onClick={() => setPaymentMethod(m)}
@@ -221,64 +241,60 @@ export default function CheckoutModal({ curso, onClose }) {
               ))}
             </div>
 
-            <div className="pago-card">
-              <div className="pago-card__qr">
+            <div className="checkout-pay">
+              <div className="checkout-pay__qr">
                 <img
                   src={method.qr}
-                  alt={`QR ${method.label}`}
+                  alt={`Código QR para pagar con ${method.label}`}
                   onError={(e) => {
                     e.currentTarget.src =
-                      'https://placehold.co/200x200?text=QR+' + method.label;
+                      'https://placehold.co/200x200?text=QR';
                   }}
                 />
               </div>
-              <div className="pago-card__info">
+              <div className="checkout-pay__info">
                 <span
-                  className="pago-card__badge"
+                  className="checkout-pay__badge"
                   style={{ background: method.color }}
                 >
                   {method.label}
                 </span>
-                <p className="pago-card__label">Numero</p>
-                <p className="pago-card__number">{method.number}</p>
-                <p className="pago-card__holder">{method.holder}</p>
+                <span className="checkout-pay__label">Número</span>
+                <span className="checkout-pay__number">{method.number}</span>
+                <span className="checkout-pay__holder">{method.holder}</span>
               </div>
             </div>
 
-            <p className="text-muted modal__note">
-              Escanea el QR o envia el monto al numero. Luego{' '}
-              <strong>sube tu captura</strong> aqui abajo.
+            <p className="checkout-note">
+              Escanea el QR o envía el monto al número. Luego{' '}
+              <strong>sube tu comprobante</strong> aquí abajo.
             </p>
 
-            <div className="upload-receipt">
-              <label
-                className={`upload-receipt__label ${
-                  receiptFile ? 'has-file' : ''
-                }`}
-              >
+            <div className="checkout-upload">
+              <label className={`checkout-upload__label ${receiptFile ? 'has-file' : ''}`}>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp,application/pdf"
-                  onChange={(e) =>
-                    setReceiptFile(e.target.files?.[0] || null)
-                  }
+                  onChange={(e) => setReceiptFile(e.target.files?.[0] || null)}
                 />
-                <span className="upload-receipt__icon">
-                  {receiptFile ? 'LISTO' : 'SUBIR'}
+                <span className="checkout-upload__icon" aria-hidden="true">
+                  {receiptFile ? <CheckIcon /> : null}
                 </span>
-                <span className="upload-receipt__text">
-                  {receiptFile
-                    ? receiptFile.name
-                    : 'Toca para subir tu captura'}
+                <span className="checkout-upload__text">
+                  {receiptFile ? receiptFile.name : 'Toca para subir tu comprobante'}
                 </span>
-                <span className="upload-receipt__hint text-muted">
+                <span className="checkout-upload__hint">
                   {receiptFile
                     ? 'Listo para enviar'
-                    : 'JPG, PNG, WEBP o PDF - max 5 MB'}
+                    : 'JPG, PNG, WEBP o PDF · máx. 5 MB'}
                 </span>
               </label>
 
-              {error && <p className="text-error">{error}</p>}
+              {error && (
+                <p className="checkout-error" role="alert">
+                  {error}
+                </p>
+              )}
 
               <button
                 className="btn btn--block"
@@ -286,10 +302,10 @@ export default function CheckoutModal({ curso, onClose }) {
                 onClick={handleUploadReceipt}
                 disabled={!receiptFile || uploading}
               >
-                {uploading ? 'Subiendo...' : 'Enviar comprobante'}
+                {uploading ? 'Subiendo…' : 'Enviar comprobante'}
               </button>
 
-              <div className="upload-receipt__divider">
+              <div className="checkout-divider">
                 <span>o</span>
               </div>
 
@@ -297,9 +313,9 @@ export default function CheckoutModal({ curso, onClose }) {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--ghost btn--block upload-receipt__wa"
+                className="btn btn--ghost btn--block"
               >
-                Enviar captura por WhatsApp
+                Enviar por WhatsApp
               </a>
             </div>
           </div>
@@ -308,12 +324,14 @@ export default function CheckoutModal({ curso, onClose }) {
         {/* ============ PASO 1: DATOS ============ */}
         {!success && !order && (
           <div className="checkout-paso">
-            <header className="modal__header">
-              <h3 id="checkout-title">Inscripcion</h3>
-              <p className="text-muted">{curso.title}</p>
+            <header className="checkout-header">
+              <h2 className="checkout-header__title" id="checkout-title">
+                Inscripción
+              </h2>
+              <p className="checkout-header__subtitle">{curso.title}</p>
             </header>
 
-            <form className="form" onSubmit={handleCreateOrder} noValidate>
+            <form className="checkout-form" onSubmit={handleCreateOrder} noValidate>
               <div className={fieldClass('full_name')}>
                 <label htmlFor="checkout-name">Nombre completo</label>
                 <input
@@ -324,14 +342,15 @@ export default function CheckoutModal({ curso, onClose }) {
                   onBlur={form.handleBlur}
                   maxLength={100}
                   autoComplete="name"
+                  placeholder="Ej. María Pérez"
                   required
                 />
                 {errorMsg('full_name')}
               </div>
 
-              <div className="form__row">
+              <div className="checkout-form__row">
                 <div className={fieldClass('email')}>
-                  <label htmlFor="checkout-email">Correo</label>
+                  <label htmlFor="checkout-email">Correo electrónico</label>
                   <input
                     id="checkout-email"
                     type="email"
@@ -341,13 +360,14 @@ export default function CheckoutModal({ curso, onClose }) {
                     onBlur={form.handleBlur}
                     maxLength={150}
                     autoComplete="email"
+                    placeholder="tu@correo.com"
                     required
                   />
                   {errorMsg('email')}
                 </div>
 
                 <div className={fieldClass('phone')}>
-                  <label htmlFor="checkout-phone">Telefono</label>
+                  <label htmlFor="checkout-phone">Teléfono</label>
                   <input
                     id="checkout-phone"
                     type="tel"
@@ -359,6 +379,7 @@ export default function CheckoutModal({ curso, onClose }) {
                     inputMode="numeric"
                     pattern="[0-9]*"
                     autoComplete="tel"
+                    placeholder="999 999 999"
                     required
                   />
                   {errorMsg('phone')}
@@ -366,7 +387,7 @@ export default function CheckoutModal({ curso, onClose }) {
               </div>
 
               <div className={fieldClass('document_number')}>
-                <label htmlFor="checkout-doc">N de documento</label>
+                <label htmlFor="checkout-doc">Número de documento</label>
                 <input
                   id="checkout-doc"
                   name="document_number"
@@ -377,6 +398,7 @@ export default function CheckoutModal({ curso, onClose }) {
                   inputMode="numeric"
                   pattern="[0-9]*"
                   autoComplete="off"
+                  placeholder="DNI o carnet"
                   required
                 />
                 {errorMsg('document_number')}
@@ -392,20 +414,20 @@ export default function CheckoutModal({ curso, onClose }) {
                   >
                     {curso.payment_plans.map((p) => (
                       <option key={p.id} value={p.id}>
-                        {p.name} - S/ {Number(p.total_amount).toFixed(2)}
+                        {p.name} — S/ {Number(p.total_amount).toFixed(2)}
                       </option>
                     ))}
                   </select>
                 </div>
               )}
 
-              <div className="modal__field">
-                <span className="modal__field-label">Metodo de pago</span>
-                <div className="modal__methods">
-                  {['yape', 'plin'].map((m) => (
+              <div className="field">
+                <span className="checkout-form__legend">Método de pago</span>
+                <div className="checkout-methods">
+                  {Object.keys(PAYMENT_INFO).map((m) => (
                     <label
                       key={m}
-                      className={`metodo ${
+                      className={`checkout-method ${
                         paymentMethod === m ? 'is-active' : ''
                       }`}
                     >
@@ -422,14 +444,18 @@ export default function CheckoutModal({ curso, onClose }) {
                 </div>
               </div>
 
-              {error && <p className="text-error">{error}</p>}
+              {error && (
+                <p className="checkout-error" role="alert">
+                  {error}
+                </p>
+              )}
 
               <button
                 className="btn btn--block"
                 type="submit"
                 disabled={loading}
               >
-                {loading ? 'Procesando...' : 'Continuar al pago'}
+                {loading ? 'Procesando…' : 'Continuar al pago'}
               </button>
             </form>
           </div>

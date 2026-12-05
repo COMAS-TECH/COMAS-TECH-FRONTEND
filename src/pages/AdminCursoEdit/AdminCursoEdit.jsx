@@ -3,15 +3,17 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
   getCourseById,
   adminUpdateCourse,
-  resolveImageUrl,
 } from '../../api/api.js';
+import CourseImageField from '../../components/CourseImageField/CourseImageField.jsx';
 import './AdminCursoEdit.css';
 
 export default function AdminCursoEdit() {
   const { id } = useParams();
   const navigate = useNavigate();
+
   const [curso, setCurso] = useState(null);
-  const [preview, setPreview] = useState(null);
+  const [imageUrl, setImageUrl] = useState('');
+  const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -21,7 +23,7 @@ export default function AdminCursoEdit() {
     getCourseById(id)
       .then((data) => {
         setCurso(data);
-        setPreview(resolveImageUrl(data.image_url));
+        setImageUrl(data.image_url || '');
       })
       .catch(() => setError('No se pudo cargar el curso'))
       .finally(() => setLoading(false));
@@ -35,33 +37,41 @@ export default function AdminCursoEdit() {
     }));
   };
 
-  const handleFile = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setCurso((c) => ({ ...c, _file: file }));
-    setPreview(URL.createObjectURL(file));
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSaving(true);
     setError(null);
     setOkMsg(null);
-    try {
-      const fd = new FormData();
-      fd.append('title', curso.title);
-      fd.append('description', curso.description || '');
-      fd.append('category', curso.category || '');
-      fd.append('duration_weeks', curso.duration_weeks ?? '');
-      fd.append('modality', curso.modality || '');
-      fd.append('price', curso.price);
-      fd.append('has_certification', curso.has_certification ? '1' : '0');
-      fd.append('active', curso.active ? '1' : '0');
-      if (curso._file) fd.append('image', curso._file);
 
-      const updated = await adminUpdateCourse(id, fd);
-      setCurso({ ...updated, _file: undefined });
-      setPreview(resolveImageUrl(updated.image_url));
+    // Validaciones mínimas
+    if (!String(curso.title ?? '').trim()) {
+      setError('El título es obligatorio.');
+      return;
+    }
+    const price = Number(curso.price);
+    if (!Number.isFinite(price) || price < 0) {
+      setError('El precio debe ser un número positivo.');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const payload = {
+        title: curso.title,
+        description: curso.description || '',
+        category: curso.category || '',
+        duration_weeks: curso.duration_weeks ?? '',
+        modality: curso.modality || '',
+        price: curso.price,
+        has_certification: curso.has_certification ? '1' : '0',
+        active: curso.active ? '1' : '0',
+        image_url: imageUrl, // ← se envía siempre; vacío borra la imagen
+      };
+
+      const updated = await adminUpdateCourse(id, payload, imageFile);
+
+      setCurso(updated);
+      setImageUrl(updated.image_url || '');
+      setImageFile(null);
       setOkMsg('Curso actualizado correctamente');
     } catch (err) {
       setError(
@@ -76,7 +86,7 @@ export default function AdminCursoEdit() {
     return (
       <section className="section">
         <div className="container">
-          <p className="text-muted">Cargando curso...</p>
+          <p className="text-muted">Cargando curso…</p>
         </div>
       </section>
     );
@@ -109,65 +119,58 @@ export default function AdminCursoEdit() {
         </header>
 
         <form className="admin-curso__form" onSubmit={handleSubmit}>
-          <div className="admin-curso__preview">
-            <div className="admin-curso__frame">
-              {preview ? (
-                <img src={preview} alt="Portada" className="admin-curso__img" />
-              ) : (
-                <div className="admin-curso__placeholder">Sin portada</div>
-              )}
-            </div>
-
-            <label className="btn btn--sm admin-curso__upload">
-              {curso._file ? 'Cambiar archivo' : 'Subir nueva portada'}
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={handleFile}
-                hidden
-              />
-            </label>
-            <small className="text-muted">JPG, PNG o WEBP - max. 5MB</small>
+          <div className="admin-curso__image-col">
+            <CourseImageField
+              value={imageUrl}
+              onChange={setImageUrl}
+              file={imageFile}
+              onFileChange={setImageFile}
+            />
           </div>
 
           <div className="admin-curso__fields">
             <div className="admin-curso__field">
-              <label htmlFor="curso-title">Titulo</label>
+              <label htmlFor="curso-title">Título</label>
               <input
                 id="curso-title"
                 name="title"
                 value={curso.title}
                 onChange={handleChange}
+                maxLength={150}
+                required
               />
             </div>
 
             <div className="admin-curso__field">
-              <label htmlFor="curso-desc">Descripcion</label>
+              <label htmlFor="curso-desc">Descripción</label>
               <textarea
                 id="curso-desc"
                 name="description"
                 value={curso.description || ''}
                 onChange={handleChange}
                 rows={4}
+                maxLength={5000}
               />
             </div>
 
             <div className="admin-curso__field">
-              <label htmlFor="curso-category">Categoria</label>
+              <label htmlFor="curso-category">Categoría</label>
               <input
                 id="curso-category"
                 name="category"
                 value={curso.category || ''}
                 onChange={handleChange}
+                maxLength={100}
               />
             </div>
 
             <div className="admin-curso__row">
               <div className="admin-curso__field">
-                <label htmlFor="curso-duration">Duracion (semanas)</label>
+                <label htmlFor="curso-duration">Duración (semanas)</label>
                 <input
                   id="curso-duration"
                   type="number"
+                  min="1"
                   name="duration_weeks"
                   value={curso.duration_weeks ?? ''}
                   onChange={handleChange}
@@ -176,12 +179,16 @@ export default function AdminCursoEdit() {
 
               <div className="admin-curso__field">
                 <label htmlFor="curso-modality">Modalidad</label>
-                <input
+                <select
                   id="curso-modality"
                   name="modality"
-                  value={curso.modality || ''}
+                  value={curso.modality || 'virtual'}
                   onChange={handleChange}
-                />
+                >
+                  <option value="virtual">Virtual</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="hibrido">Híbrido</option>
+                </select>
               </div>
             </div>
 
@@ -191,9 +198,11 @@ export default function AdminCursoEdit() {
                 id="curso-price"
                 type="number"
                 step="0.01"
+                min="0"
                 name="price"
                 value={curso.price}
                 onChange={handleChange}
+                required
               />
             </div>
 
@@ -204,7 +213,7 @@ export default function AdminCursoEdit() {
                 checked={!!curso.has_certification}
                 onChange={handleChange}
               />
-              Tiene certificacion
+              Tiene certificación
             </label>
 
             <label className="admin-curso__check">
@@ -222,14 +231,14 @@ export default function AdminCursoEdit() {
 
             <div className="admin-curso__actions">
               <button className="btn" type="submit" disabled={saving}>
-                {saving ? 'Guardando...' : 'Guardar cambios'}
+                {saving ? 'Guardando…' : 'Guardar cambios'}
               </button>
               <button
                 className="btn btn--ghost"
                 type="button"
-                onClick={() => navigate('/admin')}
+                onClick={() => navigate('/admin/cursos')}
               >
-                Volver
+                Cancelar
               </button>
             </div>
           </div>

@@ -21,7 +21,7 @@ export default function Cursos({ onInscribirme, limit, title, subtitle }) {
         if (!activo) return;
         console.error('Error al cargar cursos:', err);
         setError(
-          'No se pudieron cargar los cursos. Verifica que el backend este corriendo.'
+          'No se pudieron cargar los cursos. Verifica que el backend esté corriendo.'
         );
       })
       .finally(() => {
@@ -33,40 +33,38 @@ export default function Cursos({ onInscribirme, limit, title, subtitle }) {
     };
   }, [limit]);
 
+  const mostrarHeader = Boolean(title || subtitle);
+
   return (
     <div className="cursos">
-      {(title || subtitle) && (
+      {mostrarHeader && (
         <header className="cursos__header">
           {title && <h2 className="cursos__title">{title}</h2>}
           {subtitle && <p className="cursos__subtitle">{subtitle}</p>}
         </header>
       )}
 
-      {!loading && !error && cursos.length > 0 && (
-        <div className="cursos__meta">
-          <span className="cursos__count">
-            {cursos.length} {cursos.length === 1 ? 'curso' : 'cursos'}
-          </span>
-        </div>
-      )}
-
       {loading && (
-        <div className="cursos__grid" aria-busy="true">
-          {Array.from({ length: limit || 6 }).map((_, i) => (
-            <div className="cursos__skeleton" key={i}>
-              <div className="cursos__skeleton-media" />
-              <div className="cursos__skeleton-body">
-                <div className="cursos__skeleton-line cursos__skeleton-line--sm" />
-                <div className="cursos__skeleton-line" />
-                <div className="cursos__skeleton-line cursos__skeleton-line--lg" />
+        <div className="cursos__loading" aria-live="polite" aria-busy="true">
+          <span className="cursos__loading-label">Cargando cursos</span>
+          <div className="cursos__grid">
+            {Array.from({ length: limit || 6 }).map((_, i) => (
+              <div className="cursos__skeleton" key={i} aria-hidden="true">
+                <div className="cursos__skeleton-media" />
+                <div className="cursos__skeleton-body">
+                  <div className="cursos__skeleton-line cursos__skeleton-line--sm" />
+                  <div className="cursos__skeleton-line" />
+                  <div className="cursos__skeleton-line cursos__skeleton-line--lg" />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       )}
 
       {!loading && error && (
-        <div className="cursos__state cursos__state--error">
+        <div className="cursos__state cursos__state--error" role="alert">
+          <span className="cursos__state-tag">Error</span>
           <p className="cursos__state-title">No se pudieron cargar los cursos</p>
           <p className="cursos__state-text">{error}</p>
         </div>
@@ -74,9 +72,11 @@ export default function Cursos({ onInscribirme, limit, title, subtitle }) {
 
       {!loading && !error && cursos.length === 0 && (
         <div className="cursos__state">
-          <p className="cursos__state-title">Sin cursos disponibles</p>
+          <span className="cursos__state-tag">Sin resultados</span>
+          <p className="cursos__state-title">Aún no hay cursos disponibles</p>
           <p className="cursos__state-text">
-            Vuelve pronto, estamos preparando nuevos cursos.
+            Estamos preparando nuevo contenido. Vuelve pronto para descubrir
+            las próximas incorporaciones.
           </p>
         </div>
       )}

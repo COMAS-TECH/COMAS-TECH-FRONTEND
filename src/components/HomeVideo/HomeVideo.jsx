@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getHomeVideo, API_BASE } from '../../api/api.js';
 import './HomeVideo.css';
 
@@ -16,7 +17,6 @@ function extractYouTubeId(url) {
   return match ? match[1] : null;
 }
 
-// Video por defecto si la API no devuelve uno
 const FALLBACK_VIDEO = '/uploads/home-video/home-video-1791172816598-823605.mp4';
 
 export default function HomeVideo() {
@@ -40,29 +40,33 @@ export default function HomeVideo() {
     };
   }, []);
 
-  if (loading) return null;
-
   const rawUrl = data?.video_url || FALLBACK_VIDEO;
   const src = resolveVideoUrl(rawUrl);
   const isYouTube = /youtube\.com|youtu\.be/.test(rawUrl);
   const youtubeId = isYouTube ? extractYouTubeId(rawUrl) : null;
 
+  const title = data?.title || 'Conoce Comas TECH';
+  const description =
+    data?.description ||
+    'Formación tecnológica para todas las edades. Descubre cómo aprendemos haciendo.';
+
   return (
     <section className="section home-video">
       <div className="container">
-        <h2 className="section__title">
-          {data?.title || 'Conoce Comas TECH'}
-        </h2>
-        <p className="section__subtitle">
-          Formacion tecnologica para todas las edades.
-        </p>
+        <header className="home-video__header">
+          <span className="home-video__eyebrow">Presentación</span>
+          <h2 className="home-video__title">{title}</h2>
+          <p className="home-video__subtitle">{description}</p>
+        </header>
 
         <div className="home-video__frame">
-          {youtubeId ? (
+          {loading ? (
+            <div className="home-video__placeholder" aria-hidden="true" />
+          ) : youtubeId ? (
             <iframe
               className="home-video__iframe"
               src={`https://www.youtube.com/embed/${youtubeId}`}
-              title="Video de presentacion"
+              title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -77,6 +81,16 @@ export default function HomeVideo() {
               Tu navegador no soporta video HTML5.
             </video>
           )}
+        </div>
+
+        <div className="home-video__footer">
+          <p className="home-video__caption">
+            Un recorrido por nuestro enfoque formativo, instalaciones y
+            proyectos estudiantiles.
+          </p>
+          <Link to="/nosotros" className="home-video__link">
+            Conoce más sobre nosotros
+          </Link>
         </div>
       </div>
     </section>

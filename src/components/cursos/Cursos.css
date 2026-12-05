@@ -5,49 +5,31 @@
 .cursos {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 /* ---------- Header opcional ---------- */
 
 .cursos__header {
   text-align: center;
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto;
+  padding-bottom: 8px;
 }
 
 .cursos__title {
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .cursos__subtitle {
   font-size: 0.95rem;
   color: var(--color-text-muted);
-  line-height: 1.6;
-}
-
-/* ---------- Meta (contador) ---------- */
-
-.cursos__meta {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.cursos__count {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  padding: 4px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-bg-alt);
+  line-height: 1.65;
 }
 
 /* ---------- Grid ---------- */
@@ -55,12 +37,29 @@
 .cursos__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+  gap: 28px;
   align-items: stretch;
 }
 
 .cursos__grid > * {
   min-width: 0;
+}
+
+/* ---------- Loading ---------- */
+
+.cursos__loading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cursos__loading-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-left: 4px;
 }
 
 /* ---------- Estados ---------- */
@@ -69,11 +68,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 40px 24px;
+  gap: 10px;
+  padding: 56px 32px;
   text-align: center;
   background: var(--color-bg-alt);
-  border: 1px dashed var(--color-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
 
@@ -87,10 +86,28 @@
   border-color: rgba(248, 113, 113, 0.35);
 }
 
+.cursos__state-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.cursos__state--error .cursos__state-tag {
+  color: var(--color-error);
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
 .cursos__state-title {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-text);
+  letter-spacing: -0.01em;
 }
 
 .cursos__state--error .cursos__state-title {
@@ -100,11 +117,11 @@
 .cursos__state-text {
   font-size: 0.9rem;
   color: var(--color-text-muted);
-  max-width: 460px;
-  line-height: 1.6;
+  max-width: 480px;
+  line-height: 1.65;
 }
 
-/* ---------- Skeleton (estatico) ---------- */
+/* ---------- Skeleton (estático) ---------- */
 
 .cursos__skeleton {
   display: flex;
@@ -150,14 +167,18 @@
 @media (max-width: 1024px) {
   .cursos__grid {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
+    gap: 22px;
   }
 }
 
 @media (max-width: 640px) {
+  .cursos {
+    gap: 20px;
+  }
+
   .cursos__grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
   .cursos__title {
@@ -169,11 +190,11 @@
   }
 
   .cursos__state {
-    padding: 32px 18px;
+    padding: 40px 22px;
   }
 
   .cursos__state-title {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .cursos__state-text {
@@ -191,12 +212,12 @@
     gap: 14px;
   }
 
-  .cursos__count {
-    font-size: 0.75rem;
-    padding: 3px 10px;
+  .cursos__state {
+    padding: 32px 16px;
   }
 
-  .cursos__state {
-    padding: 26px 14px;
+  .cursos__state-tag {
+    font-size: 0.65rem;
+    padding: 3px 10px;
   }
 }

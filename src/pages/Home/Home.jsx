@@ -1,23 +1,24 @@
 import Hero from '../../components/hero/Hero.jsx';
-import Cursos from '../../components/cursos/Cursos.jsx';
 import HomeVideo from '../../components/HomeVideo/HomeVideo.jsx';
+import HomeCertification from '../../components/HomeCertification/HomeCertification.jsx';
+import HomeReviews from '../../components/HomeReviews/HomeReviews.jsx';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
-export default function Home({ onInscribirme }) {
+export default function Home() {
   return (
     <>
       <Hero />
-
       <HomeVideo />
 
       <section className="section">
         <div className="container">
-          <h2 className="section__title">Cursos destacados</h2>
-          <p className="section__subtitle">
-            Elige el curso que impulse tu carrera digital.
-          </p>
-          <Cursos onInscribirme={onInscribirme} />
+          <header className="section__header">
+            <h2 className="section__title">Cursos destacados</h2>
+            <p className="section__subtitle">
+              Elige el curso que impulse tu carrera digital.
+            </p>
+          </header>
 
           <div className="home__more">
             <Link to="/cursos" className="btn btn--ghost">
@@ -26,6 +27,9 @@ export default function Home({ onInscribirme }) {
           </div>
         </div>
       </section>
+
+      <HomeCertification />
+      <HomeReviews />
     </>
   );
 }

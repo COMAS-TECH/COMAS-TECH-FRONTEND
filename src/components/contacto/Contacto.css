@@ -2,70 +2,94 @@
    CONTACTO
    ============================================ */
 
-.contacto__inner {
-  display: flex;
-  justify-content: center;
+.contacto {
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
+
+.contacto__header {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.contacto__title {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.contacto__lead {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ---------- Bloque de información ---------- */
 
 .contacto__info {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: 100%;
+  gap: 20px;
   max-width: 720px;
+  margin: 0 auto;
   min-width: 0;
 }
 
-.contacto__title {
-  text-align: center;
-  margin-bottom: 0;
-}
-
-.contacto__info > p {
-  color: var(--color-text-muted);
+.contacto__info-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .contacto__list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
-.contacto__list li {
+.contacto__item {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 16px;
+  padding: 16px 20px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  min-width: 0;
 }
 
-.contacto__list strong {
-  color: var(--color-text);
-  font-size: 0.75rem;
+.contacto__item-label {
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
 }
 
-.contacto__list a {
-  color: var(--color-primary);
+.contacto__item-value {
+  font-size: 0.98rem;
   font-weight: 600;
+  color: var(--color-text);
   word-break: break-word;
+  line-height: 1.4;
 }
 
-.contacto__list a:hover {
+a.contacto__item-value {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a.contacto__item-value:hover {
   text-decoration: underline;
-}
-
-.contacto__list span {
-  word-break: break-word;
 }
 
 /* ============================================
@@ -73,17 +97,30 @@
    ============================================ */
 
 @media (max-width: 560px) {
+  .contacto {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .contacto__header {
+    margin-bottom: 32px;
+  }
+
+  .contacto__lead {
+    font-size: 0.92rem;
+  }
+
   .contacto__list {
     grid-template-columns: 1fr;
   }
 
-  .contacto__list li {
-    padding: 14px;
+  .contacto__item {
+    padding: 14px 16px;
   }
 }
 
 @media (max-width: 360px) {
-  .contacto__list li {
-    padding: 12px;
+  .contacto__item {
+    padding: 12px 14px;
   }
 }

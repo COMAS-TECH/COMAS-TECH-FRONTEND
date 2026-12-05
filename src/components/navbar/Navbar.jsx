@@ -8,10 +8,15 @@ import './Navbar.css';
 
 const LINKS = [
   { to: '/cursos', label: 'Cursos' },
-  { to: '/capacitacion', label: 'Capacitacion' },
+  { to: '/capacitacion', label: 'Capacitación' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ];
+
+function getFirstName(fullName) {
+  if (typeof fullName !== 'string' || !fullName.trim()) return 'Usuario';
+  return fullName.trim().split(/\s+/)[0];
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -21,6 +26,11 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const closeMenu = () => setOpen(false);
+
+  const openLogin = () => {
+    setAuthModal('login');
+    closeMenu();
+  };
 
   const handleLogout = () => {
     logout();
@@ -36,7 +46,10 @@ export default function Navbar() {
             Comas<span>TECH</span>
           </Link>
 
-          <nav className={`navbar__links ${open ? 'is-open' : ''}`}>
+          <nav
+            id="navbar-links"
+            className={`navbar__links ${open ? 'is-open' : ''}`}
+          >
             {LINKS.map((link) => (
               <NavLink
                 key={link.to}
@@ -47,42 +60,41 @@ export default function Navbar() {
                 {link.label}
               </NavLink>
             ))}
+
             {user && (
               <NavLink to="/mis-cursos" onClick={closeMenu}>
                 Mis cursos
               </NavLink>
             )}
+
             {user?.role === 'admin' && (
               <NavLink to="/admin" onClick={closeMenu}>
                 Admin
               </NavLink>
             )}
 
-            {/* Acciones en movil: se muestran dentro del menu desplegable */}
+            {/* Acciones en móvil: dentro del menú desplegable */}
             <div className="navbar__links-actions">
               {user ? (
                 <>
                   <span className="navbar__links-user">
-                    Sesion: {user.full_name.split(' ')[0]}
+                    Sesión: {getFirstName(user.full_name)}
                   </span>
                   <button
                     type="button"
                     className="navbar__links-btn"
                     onClick={handleLogout}
                   >
-                    Salir
+                    Cerrar sesión
                   </button>
                 </>
               ) : (
                 <button
                   type="button"
                   className="navbar__links-btn"
-                  onClick={() => {
-                    setAuthModal('login');
-                    closeMenu();
-                  }}
+                  onClick={openLogin}
                 >
-                  Ingresar
+                  Iniciar sesión
                 </button>
               )}
 
@@ -109,23 +121,23 @@ export default function Navbar() {
             {user ? (
               <div className="navbar__user">
                 <span className="navbar__user-name">
-                  {user.full_name.split(' ')[0]}
+                  {getFirstName(user.full_name)}
                 </span>
                 <button
                   className="navbar__theme"
                   type="button"
                   onClick={handleLogout}
                 >
-                  Salir
+                  Cerrar sesión
                 </button>
               </div>
             ) : (
               <button
                 className="navbar__theme"
                 type="button"
-                onClick={() => setAuthModal('login')}
+                onClick={openLogin}
               >
-                Ingresar
+                Iniciar sesión
               </button>
             )}
 
@@ -133,8 +145,9 @@ export default function Navbar() {
               type="button"
               className={`navbar__toggle ${open ? 'is-open' : ''}`}
               onClick={() => setOpen((v) => !v)}
-              aria-label="Abrir menu"
+              aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={open}
+              aria-controls="navbar-links"
             >
               <span />
               <span />

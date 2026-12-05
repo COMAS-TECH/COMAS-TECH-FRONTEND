@@ -14,7 +14,7 @@ export default function LoginModal({ onClose, onSwitchToRegister, onSuccess }) {
     setError(null);
 
     if (!form.validateAll()) {
-      setError('Revisa los campos marcados en rojo.');
+      setError('Revisa los campos marcados.');
       return;
     }
 
@@ -27,17 +27,19 @@ export default function LoginModal({ onClose, onSwitchToRegister, onSuccess }) {
       onSuccess?.(user);
       onClose?.();
     } catch (err) {
-      setError(err?.response?.data?.message || 'No se pudo iniciar sesion');
+      setError(err?.response?.data?.message || 'No se pudo iniciar sesión.');
     } finally {
       setLoading(false);
     }
   };
 
   const fieldClass = (name) =>
-    `field ${form.errors[name] && form.touched[name] ? 'has-error' : ''}`;
+    `auth__field ${form.errors[name] && form.touched[name] ? 'has-error' : ''}`;
   const errorMsg = (name) =>
     form.errors[name] && form.touched[name] ? (
-      <span className="field__error">{form.errors[name]}</span>
+      <span className="auth__field-error" id={`login-${name}-error`}>
+        {form.errors[name]}
+      </span>
     ) : null;
 
   return (
@@ -48,28 +50,32 @@ export default function LoginModal({ onClose, onSwitchToRegister, onSuccess }) {
       aria-modal="true"
       aria-labelledby="login-title"
     >
-      <div className="modal modal--auth" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="modal modal--auth"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           className="modal__close"
           onClick={onClose}
-          aria-label="Cerrar"
+          aria-label="Cerrar ventana"
           type="button"
         >
-          ×
+          <span aria-hidden="true">×</span>
         </button>
 
         <header className="auth__header">
-          <h3 className="auth__title" id="login-title">
-            Iniciar sesion
-          </h3>
-          <p className="auth__subtitle text-muted">
-            Ingresa para inscribirte y ver tus cursos.
+          <span className="auth__eyebrow">Acceso</span>
+          <h2 className="auth__title" id="login-title">
+            Iniciar sesión
+          </h2>
+          <p className="auth__subtitle">
+            Ingresa para inscribirte y acceder a tus cursos.
           </p>
         </header>
 
-        <form className="form auth__form" onSubmit={handleSubmit} noValidate>
+        <form className="auth__form" onSubmit={handleSubmit} noValidate>
           <div className={fieldClass('email')}>
-            <label htmlFor="login-email">Correo</label>
+            <label htmlFor="login-email">Correo electrónico</label>
             <input
               id="login-email"
               type="email"
@@ -79,13 +85,20 @@ export default function LoginModal({ onClose, onSwitchToRegister, onSuccess }) {
               onBlur={form.handleBlur}
               maxLength={150}
               autoComplete="email"
+              placeholder="tu@correo.com"
+              aria-invalid={Boolean(form.errors.email && form.touched.email)}
+              aria-describedby={
+                form.errors.email && form.touched.email
+                  ? 'login-email-error'
+                  : undefined
+              }
               required
             />
             {errorMsg('email')}
           </div>
 
           <div className={fieldClass('password')}>
-            <label htmlFor="login-password">Contrasena</label>
+            <label htmlFor="login-password">Contraseña</label>
             <input
               id="login-password"
               type="password"
@@ -95,21 +108,38 @@ export default function LoginModal({ onClose, onSwitchToRegister, onSuccess }) {
               onBlur={form.handleBlur}
               maxLength={72}
               autoComplete="current-password"
+              placeholder="Tu contraseña"
+              aria-invalid={Boolean(
+                form.errors.password && form.touched.password
+              )}
+              aria-describedby={
+                form.errors.password && form.touched.password
+                  ? 'login-password-error'
+                  : undefined
+              }
               required
             />
             {errorMsg('password')}
           </div>
 
-          {error && <p className="text-error auth__error">{error}</p>}
+          {error && (
+            <p className="auth__error" role="alert">
+              {error}
+            </p>
+          )}
 
-          <button className="btn btn--block" type="submit" disabled={loading}>
-            {loading ? 'Ingresando...' : 'Ingresar'}
+          <button
+            className="auth__submit"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? 'Ingresando…' : 'Ingresar'}
           </button>
 
-          <p className="auth__switch text-muted">
-            No tienes cuenta?{' '}
+          <p className="auth__switch">
+            ¿No tienes cuenta?{' '}
             <button type="button" onClick={onSwitchToRegister}>
-              Registrate
+              Regístrate
             </button>
           </p>
         </form>

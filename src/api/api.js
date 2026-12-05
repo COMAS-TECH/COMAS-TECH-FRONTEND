@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // ============================================
-// CONFIGURACION DE URL DEL BACKEND
+// CONFIGURACIÓN DE URL DEL BACKEND
 // ============================================
 const isProduction = import.meta.env.PROD;
 
@@ -22,12 +22,18 @@ const api = axios.create({
   timeout: 60000,
 });
 
-// Imagen por defecto para portadas de cursos
-export const DEFAULT_COURSE_IMAGE = `${API_BASE}/uploads/courses/imagen_defecto.jpg`;
+// ============================================
+// IMAGEN POR DEFECTO
+// Vive en el FRONTEND: public/images/cursos/default.jpg
+// ============================================
+export const DEFAULT_COURSE_IMAGE = '/images/cursos/default.jpg';
+
+// Clave del token (unificada)
+const TOKEN_KEY = 'comastech-token';
 
 // Inyecta el token en cada request si existe
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('comastech-token');
+  const token = localStorage.getItem(TOKEN_KEY);
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -35,24 +41,29 @@ api.interceptors.request.use((config) => {
 });
 
 // ============================================
-// HELPERS DE IMAGENES
+// HELPERS DE IMÁGENES
 // ============================================
 
 /**
- * Convierte una URL relativa del backend en URL absoluta.
- * Si ya es absoluta (http/https) o data:, la devuelve tal cual.
- * Devuelve null si no hay URL.
+ * Convierte una URL relativa en absoluta, respetando rutas del frontend.
+ * - http/https/data:  → tal cual
+ * - /images/...       → tal cual (asset del frontend)
+ * - /uploads/...      → API_BASE + ruta (asset del backend)
+ * - otra ruta relativa → API_BASE + ruta
+ * - null/vacío        → null
  */
 export function resolveImageUrl(url) {
   if (!url) return null;
-  if (/^https?:\/\//i.test(url) || url.startsWith('data:')) return url;
-  if (url.startsWith('/')) return `${API_BASE}${url}`;
-  return `${API_BASE}/${url}`;
+  const u = String(url).trim();
+  if (!u) return null;
+  if (/^https?:\/\//i.test(u) || u.startsWith('data:')) return u;
+  if (u.startsWith('/images/')) return u;          // frontend
+  if (u.startsWith('/')) return `${API_BASE}${u}`; // backend
+  return `${API_BASE}/${u}`;
 }
 
 /**
- * Igual que resolveImageUrl pero para portadas de cursos:
- * si no hay URL, devuelve la imagen por defecto (nunca null).
+ * Portada de curso. Si no hay URL, devuelve la imagen por defecto del frontend.
  */
 export function resolveCourseImage(url) {
   return resolveImageUrl(url) || DEFAULT_COURSE_IMAGE;
@@ -75,7 +86,7 @@ export const getCourseById = (id) =>
   api.get(`/courses/${id}`).then((r) => r.data);
 
 // ============================================
-// ORDENES
+// ÓRDENES
 // ============================================
 export const createOrder = (payload) =>
   api.post('/orders', payload).then((r) => r.data);
@@ -94,7 +105,7 @@ export const getMyCourses = () =>
 // ARCHIVOS PROTEGIDOS
 // ============================================
 export const getReceiptFile = (receiptUrl) => {
-  const token = localStorage.getItem('comastech-token');
+  const token = localStorage.getItem(TOKEN_KEY);
   return axios
     .get(`${API_BASE}${receiptUrl}`, {
       responseType: 'blob',
@@ -107,7 +118,7 @@ export const getReceiptFile = (receiptUrl) => {
 };
 
 // ============================================
-// ADMIN: ORDENES
+// ADMIN: ÓRDENES
 // ============================================
 export const adminStats = () => api.get('/admin/stats').then((r) => r.data);
 export const adminListOrders = (status) =>
@@ -120,8 +131,26 @@ export const adminUpdateOrder = (id, payload) =>
 // ============================================
 // ADMIN: CURSOS
 // ============================================
-export const adminUpdateCourse = (id, formData) =>
-  api.put(`/courses/${id}`, formData).then((r) => r.data);
+
+/**
+ * Actualiza un curso. Si `file` existe, se envía multipart/form-data.
+ * Si no, se envía JSON puro. El backend distingue ambos casos.
+ *
+ * @param {number} id
+ * @param {object} data  Campos del curso (title, price, image_url, etc.)
+ * @param {File|null} file  Archivo opcional para subir portada
+ */
+export const adminUpdateCourse = (id, data, file = null) => {
+  if (file) {
+    const fd = new FormData();
+    Object.entries(data).forEach(([k, v]) => {
+      if (v !== undefined && v !== null) fd.append(k, v);
+    });
+    fd.append('image', file);
+    return api.put(`/courses/${id}`, fd).then((r) => r.data);
+  }
+  return api.put(`/courses/${id}`, data).then((r) => r.data);
+};
 
 // ============================================
 // SETTINGS
@@ -144,5 +173,14 @@ export const sendContact = (payload) =>
 // ============================================
 // EXPORTS
 // ============================================
-export { API_BASE };
+export { API_BASE, API_URL, TOKEN_KEY };
 export default api;
+
+// ============================================
+// RESEÑAS
+// ============================================
+export const getCourseReviews = (courseId) =>
+  api.get(`/reviews/course/${courseId}`).then((r) => r.data);
+
+export const createReview = (payload) =>
+  api.post('/reviews', payload).then((r) => r.data);

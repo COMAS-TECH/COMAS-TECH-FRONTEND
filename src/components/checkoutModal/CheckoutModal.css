@@ -2,128 +2,99 @@
    CHECKOUT MODAL
    ============================================ */
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--color-overlay);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 100;
-}
-
-.modal {
+.modal--checkout {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 40px 36px 32px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 32px 28px 28px;
-  max-width: 480px;
-  width: 100%;
-  max-height: 92vh;
-  overflow-y: auto;
-  position: relative;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.3);
 }
 
-.modal--checkout {
-  max-width: 500px;
-}
-
-/* ---------- Boton cerrar ---------- */
-
-.modal__close {
+.modal--checkout .modal__close {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  background: transparent;
-  border: 1px solid var(--color-border);
-  font-size: 1.35rem;
-  line-height: 1;
-  color: var(--color-text-muted);
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.modal__close:hover {
+.modal--checkout .modal__close:hover {
   background: var(--color-bg-alt);
+  border-color: var(--color-border);
   color: var(--color-text);
-  border-color: var(--color-primary);
 }
 
 /* ============================================
-   BARRA DE PROGRESO
+   PROGRESO
    ============================================ */
 
 .checkout-steps {
   position: relative;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 28px;
-  padding: 0 6px;
-}
-
-.checkout-steps__bar {
-  position: absolute;
-  top: 15px;
-  left: 28px;
-  right: 28px;
-  height: 2px;
-  background: var(--color-border);
-  border-radius: 2px;
-  z-index: 0;
-}
-
-.checkout-steps__bar-fill {
-  height: 100%;
-  background: var(--color-primary);
-  border-radius: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 32px;
+  padding: 0 8px;
 }
 
 .checkout-step {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  flex: 1;
+  gap: 8px;
+  z-index: 1;
 }
 
 .checkout-step__num {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  color: var(--color-text-muted);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
   font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .checkout-step.is-active .checkout-step__num {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: #ffffff;
 }
 
 .checkout-step.is-done .checkout-step__num {
   border-color: var(--color-success);
   background: var(--color-success);
-  color: #fff;
+  color: #ffffff;
 }
 
 .checkout-step__label {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
@@ -132,376 +103,470 @@
   color: var(--color-text);
 }
 
+.checkout-steps__bar {
+  position: absolute;
+  top: 16px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.checkout-steps__bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
 /* ============================================
-   HEADER
+   HEADER INTERNO
    ============================================ */
 
-.modal__header {
+.checkout-header {
   margin-bottom: 20px;
-  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.modal__header h3 {
-  color: var(--color-text);
-  font-size: 1.3rem;
+.checkout-header__title {
+  font-size: 1.35rem;
   font-weight: 700;
-  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 4px;
 }
 
-.modal__header p {
+.checkout-header__subtitle {
   font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.5;
 }
 
 /* ============================================
-   FORMULARIO
+   FORMULARIO PASO 1
    ============================================ */
 
-.checkout-paso {
-  display: block;
-}
-
-.form {
+.checkout-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.form .field {
+.checkout-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.checkout-form .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
 }
 
-.form label {
-  font-size: 0.85rem;
+.checkout-form label {
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--color-text);
 }
 
-.form input,
-.form select,
-.form textarea {
+.checkout-form input,
+.checkout-form select {
   width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
+  padding: 11px 13px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  padding: 11px 14px;
-  font-size: 0.95rem;
-  background: var(--color-bg);
-  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.form input:focus,
-.form select:focus,
-.form textarea:focus {
+.checkout-form input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.checkout-form input:focus,
+.checkout-form select:focus {
   outline: none;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
 }
 
-[data-theme='dark'] .form input:focus,
-[data-theme='dark'] .form select:focus,
-[data-theme='dark'] .form textarea:focus {
+[data-theme='dark'] .checkout-form input:focus,
+[data-theme='dark'] .checkout-form select:focus {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
 }
 
-.form__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  min-width: 0;
-}
-
-.form__row > .field {
-  min-width: 0;
-}
-
-.modal__field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.modal__field-label {
-  font-size: 0.85rem;
+.checkout-form__legend {
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--color-text);
+  margin-bottom: 8px;
+  display: block;
 }
 
-.modal__methods {
+/* ---------- Métodos de pago ---------- */
+
+.checkout-methods {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
-.metodo {
+.checkout-method {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  padding: 12px 16px;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-sm);
-  padding: 12px;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--color-text-muted);
-  user-select: none;
+  background: var(--color-bg);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
 }
 
-.metodo input {
-  display: none;
+.checkout-method input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.metodo.is-active {
+.checkout-method:hover {
   border-color: var(--color-primary);
-  background: var(--color-bg-alt);
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
-.btn--block {
-  width: 100%;
+.checkout-method.is-active {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(30, 58, 138, 0.05);
+}
+
+[data-theme='dark'] .checkout-method.is-active {
+  background: rgba(59, 130, 246, 0.12);
 }
 
 /* ============================================
-   PASO 2: PAGO
+   PASO 2 — RESUMEN DE PAGO
    ============================================ */
 
 .checkout-summary {
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 14px 18px;
-  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  padding: 16px 20px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
 }
 
 .checkout-summary__row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
+  gap: 12px;
 }
 
-.checkout-summary__amount {
-  font-size: 1.15rem;
-  color: var(--color-primary);
-  font-weight: 800;
-}
-
-.pago-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.pago-tab {
-  padding: 12px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-border);
-  background: var(--color-surface);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  cursor: pointer;
-}
-
-.pago-tab.is-active {
-  border-color: var(--tab-color, var(--color-primary));
-  background: var(--tab-color, var(--color-primary));
-  color: #fff;
-}
-
-.pago-card {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  margin-bottom: 14px;
-}
-
-.pago-card__qr {
-  flex-shrink: 0;
-  width: 130px;
-  height: 130px;
-  background: #fff;
-  border-radius: var(--radius-sm);
-  padding: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pago-card__qr img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 4px;
-}
-
-.pago-card__info {
-  flex: 1;
-  min-width: 0;
-}
-
-.pago-card__badge {
-  display: inline-block;
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-
-.pago-card__label {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-}
-
-.pago-card__number {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: 0.02em;
-  margin: 2px 0 6px;
-  word-break: break-word;
-}
-
-.pago-card__holder {
+.checkout-summary__label {
   font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
-/* ============================================
-   SUBIR COMPROBANTE
-   ============================================ */
-
-.upload-receipt {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 16px;
+.checkout-summary__value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
 }
 
-.upload-receipt__label {
+.checkout-summary__amount {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* ---------- Tabs Yape / Plin ---------- */
+
+.checkout-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.checkout-tab {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.checkout-tab:hover {
+  border-color: var(--tab-color, var(--color-primary));
+  color: var(--color-text);
+}
+
+.checkout-tab.is-active {
+  border-color: var(--tab-color, var(--color-primary));
+  color: var(--tab-color, var(--color-primary));
+  background: var(--color-surface);
+}
+
+/* ---------- Tarjeta QR ---------- */
+
+.checkout-pay {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.checkout-pay__qr {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+}
+
+.checkout-pay__qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.checkout-pay__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.checkout-pay__badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.checkout-pay__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.checkout-pay__number {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.checkout-pay__holder {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Nota ---------- */
+
+.checkout-note {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.checkout-note strong {
+  color: var(--color-text);
+}
+
+/* ============================================
+   UPLOAD COMPROBANTE
+   ============================================ */
+
+.checkout-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-upload__label {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
   padding: 24px 16px;
-  border: 2px dashed var(--color-border);
+  background: var(--color-bg-alt);
+  border: 1.5px dashed var(--color-border);
   border-radius: var(--radius-md);
   cursor: pointer;
   text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.checkout-upload__label:hover {
+  border-color: var(--color-primary);
   background: var(--color-surface);
 }
 
-.upload-receipt__label:hover {
-  border-color: var(--color-primary);
-  background: var(--color-bg-alt);
-}
-
-.upload-receipt__label.has-file {
-  border-color: var(--color-success);
+.checkout-upload__label.has-file {
   border-style: solid;
+  border-color: var(--color-success);
   background: rgba(21, 128, 61, 0.05);
 }
 
-.upload-receipt__label input {
-  display: none;
+[data-theme='dark'] .checkout-upload__label.has-file {
+  background: rgba(74, 222, 128, 0.08);
 }
 
-.upload-receipt__icon {
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--color-primary);
+.checkout-upload__label input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.upload-receipt__label.has-file .upload-receipt__icon {
+.checkout-upload__icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--color-success);
 }
 
-.upload-receipt__text {
-  font-weight: 700;
+.checkout-upload__text {
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--color-text);
-  font-size: 0.95rem;
   word-break: break-word;
+  line-height: 1.4;
 }
 
-.upload-receipt__hint {
+.checkout-upload__hint {
   font-size: 0.78rem;
+  color: var(--color-text-muted);
 }
 
-.upload-receipt__divider {
+/* ---------- Error ---------- */
+
+.checkout-error {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  padding: 10px 14px;
+  background: rgba(185, 28, 28, 0.06);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  border-radius: var(--radius-sm);
+  color: var(--color-error);
+  margin: 0;
+}
+
+[data-theme='dark'] .checkout-error {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+/* ---------- Divider ---------- */
+
+.checkout-divider {
   display: flex;
   align-items: center;
   gap: 12px;
   color: var(--color-text-muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 4px 0;
 }
 
-.upload-receipt__divider::before,
-.upload-receipt__divider::after {
+.checkout-divider::before,
+.checkout-divider::after {
   content: '';
   flex: 1;
   height: 1px;
   background: var(--color-border);
 }
 
-.upload-receipt__wa {
-  font-size: 0.9rem;
-}
-
 /* ============================================
-   PASO 3: EXITO
+   PASO 3 — ÉXITO
    ============================================ */
 
-.modal__success {
+.checkout-success {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: center;
   text-align: center;
-  padding: 8px 0;
+  gap: 16px;
+  padding: 8px 0 4px;
 }
 
-.modal__success-icon {
+.checkout-success__icon {
   width: 64px;
   height: 64px;
-  border-radius: 50%;
-  background: var(--color-success);
-  color: #fff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--color-success);
+  color: #ffffff;
 }
 
-.modal__success h3 {
-  font-size: 1.2rem;
+.checkout-success__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.checkout-success__title {
+  font-size: 1.4rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--color-text);
+  margin: 0;
 }
 
-.modal__note {
-  font-size: 0.85rem;
-  line-height: 1.5;
+.checkout-success__text {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 380px;
+  margin: 0 0 4px;
+}
+
+.checkout-success__text strong {
+  color: var(--color-text);
 }
 
 /* ============================================
@@ -509,65 +574,75 @@
    ============================================ */
 
 @media (max-width: 560px) {
-  .modal {
-    padding: 24px 18px 22px;
-    max-width: 100%;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    max-height: 95vh;
-    align-self: flex-end;
+  .modal--checkout {
+    padding: 32px 22px 26px;
+    max-height: calc(100vh - 32px);
+    border-radius: var(--radius-md);
   }
 
-  .modal-overlay {
-    align-items: flex-end;
-    padding: 0;
-  }
-
-  .form__row {
-    grid-template-columns: 1fr;
-  }
-
-  .pago-card {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-  }
-
-  .pago-card__qr {
-    width: 170px;
-    height: 170px;
-    margin: 0 auto;
+  .modal--checkout .modal__close {
+    top: 12px;
+    right: 12px;
   }
 
   .checkout-steps {
-    margin-bottom: 22px;
-  }
-
-  .checkout-step__label {
-    font-size: 0.7rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .modal {
-    padding: 20px 14px 18px;
-  }
-
-  .modal__header h3 {
-    font-size: 1.15rem;
+    margin-bottom: 24px;
+    padding: 0;
   }
 
   .checkout-step__num {
     width: 28px;
     height: 28px;
-    font-size: 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .checkout-step__label {
+    font-size: 0.68rem;
   }
 
   .checkout-steps__bar {
-    top: 13px;
+    top: 14px;
   }
 
-  .pago-card__qr {
-    width: 140px;
-    height: 140px;
+  .checkout-header__title {
+    font-size: 1.2rem;
+  }
+
+  .checkout-form__row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .checkout-pay {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 18px;
+  }
+
+  .checkout-pay__qr {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .checkout-pay__info {
+    align-items: center;
+  }
+
+  .checkout-pay__badge {
+    align-self: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .modal--checkout {
+    padding: 28px 18px 22px;
+  }
+
+  .checkout-step__label {
+    font-size: 0.62rem;
+  }
+
+  .checkout-methods {
+    grid-template-columns: 1fr;
   }
 }
